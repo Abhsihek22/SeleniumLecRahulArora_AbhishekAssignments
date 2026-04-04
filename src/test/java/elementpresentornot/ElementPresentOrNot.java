@@ -8,19 +8,19 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import io.github.bonigarcia.wdm.WebDriverManager;
 
 public class ElementPresentOrNot {
-	
-	
+
 	public static ChromeDriver driver;
-	
+
 	public static boolean isElementPresent(By by) {
-		try {
-			driver.findElement(by);
+
+		int size = driver.findElements(by).size();
+		if (size == 0) {
 			return true;
-		} catch (Exception e) {
+		} else {
 			return false;
 		}
+
 	}
-	
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
@@ -32,7 +32,7 @@ public class ElementPresentOrNot {
 		System.out.println(isElementPresent(By.xpath("//*[@id=\"js-link-box-en\"]/strong")));
 		System.out.println(isElementPresent(By.xpath("//*[@id=\"js-link-box-ru\"]/strong")));
 		System.out.println(isElementPresent(By.id("wikipedia25-cta-button2")));
-		
+
 	}
 
 }
